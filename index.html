@@ -94,7 +94,6 @@
 
   <div class="music-player" id="musicPlayer" aria-hidden="false">
     <button class="btn-play" id="musicToggle" title="Play">▶</button>
-    <div class="label" id="musicLabel">Nhạc nền (thêm file: assets/music/background-music.mp3)</div>
     <div class="controls">
       <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
       <button id="musicMute" title="Mute" aria-pressed="false">🔈</button>
@@ -559,15 +558,11 @@ revealEls.forEach(el => io.observe(el));
     }
 
     setPlaying(wasPlaying);
-    label.textContent = trackName === 'final'
-      ? (wasPlaying ? 'Nhạc gate cuối đang phát' : 'Nhạc gate cuối (đang tạm dừng)')
-      : (wasPlaying ? 'Đang phát' : 'Nhạc nền (đang tạm dừng)');
   }
 
   const btn = document.getElementById('musicToggle');
   const vol = document.getElementById('musicVolume');
   const mute = document.getElementById('musicMute');
-  const label = document.getElementById('musicLabel');
 
   function setPlaying(isPlaying){
     btn.textContent = isPlaying ? '⏸' : '▶';
@@ -597,7 +592,6 @@ revealEls.forEach(el => io.observe(el));
       audio.muted = false;
       await audio.play();
       setPlaying(true);
-      label.textContent = 'Đang phát';
     }catch(e){
       console.warn('Autoplay unmuted blocked, trying muted autoplay', e);
       try{
@@ -606,7 +600,6 @@ revealEls.forEach(el => io.observe(el));
         setPlaying(true);
         mute.textContent = '🔇';
         mute.setAttribute('aria-pressed', 'true');
-        label.textContent = 'Đang phát (tắt tiếng) — chạm để bật âm';
 
         // On first user gesture, unmute and play audible
         const onFirstGesture = async ()=>{
@@ -616,7 +609,6 @@ revealEls.forEach(el => io.observe(el));
           try{ await activeAudio.play(); }catch(e){}
           mute.textContent = '🔈';
           mute.setAttribute('aria-pressed', 'false');
-          label.textContent = currentTrack === 'final' ? 'Nhạc gate cuối đang phát' : 'Đang phát';
           setPlaying(true);
           window.removeEventListener('pointerdown', onFirstGesture);
           window.removeEventListener('keydown', onFirstGesture);
@@ -625,7 +617,6 @@ revealEls.forEach(el => io.observe(el));
         window.addEventListener('keydown', onFirstGesture, { once:true });
       }catch(err){
         console.warn('Muted autoplay also failed:', err);
-        label.textContent = 'Nhấn ▶ để bật nhạc (trình duyệt chặn autoplay)';
       }
     }
   })();
@@ -636,15 +627,12 @@ revealEls.forEach(el => io.observe(el));
       if(activeAudio.paused){
         await activeAudio.play();
         setPlaying(true);
-        label.textContent = currentTrack === 'final' ? 'Nhạc gate cuối đang phát' : 'Đang phát';
       } else {
         activeAudio.pause();
         setPlaying(false);
-        label.textContent = currentTrack === 'final' ? 'Nhạc gate cuối (đang tạm dừng)' : 'Nhạc nền (đang tạm dừng)';
       }
     }catch(e){
       console.warn('Audio play prevented:', e);
-      label.textContent = 'Nhấn vào đây để bật nhạc (trình duyệt chặn autoplay)';
     }
   });
 
@@ -662,10 +650,10 @@ revealEls.forEach(el => io.observe(el));
   });
 
   audio.addEventListener('error', ()=>{
-    label.textContent = `Không tìm thấy file: ${AUDIO_SRC} — thêm file vào thư mục assets/music/`;
+    console.warn(`Không tìm thấy file: ${AUDIO_SRC}`);
   });
   finalAudio.addEventListener('error', ()=>{
-    label.textContent = `Không tìm thấy file: ${FINAL_AUDIO_SRC} — thêm file vào thư mục assets/music/`;
+    console.warn(`Không tìm thấy file: ${FINAL_AUDIO_SRC}`);
   });
 
   audio.addEventListener('volumechange', ()=>{
@@ -680,7 +668,6 @@ revealEls.forEach(el => io.observe(el));
       audio.muted = false;
       mute.textContent = '🔈';
       mute.setAttribute('aria-pressed', 'false');
-      label.textContent = currentTrack === 'final' ? 'Nhạc gate cuối đang phát' : 'Đang phát';
     }
     if(activeAudio.paused){
       activeAudio.play().then(() => setPlaying(true)).catch(() => {});
