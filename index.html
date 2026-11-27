@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Một Món Quà Nhỏ Từ Tui ✈️</title>
+<link rel="icon" type="image/png" href="favicon.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- ============================================================
+     GHI CHÚ CHO THÁI (dev note):
+     - Toàn bộ nội dung kỷ niệm nằm trong mảng MEMORIES ở cuối file
+       (phần <script>). Mỗi phần tử có: title, caption, type ("image"
+       hoặc "video"), src (đường dẫn file).
+     - Cứ tạo thư mục "assets/" cạnh file này, bỏ ảnh/video vào,
+       rồi sửa "src" cho khớp tên file là xong — không cần đụng HTML.
+     - Chưa có ảnh cũng không sao: khung sẽ tự hiện placeholder đẹp,
+       ghi rõ đường dẫn cần thêm.
+     - Ảnh cuối trang (farewell photo) sửa ở biến FAREWELL_PHOTO.
+============================================================= -->
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="boarding-pass reveal is-visible">
+    <div class="bp-row">
+      <span>1 vùng đất · mới</span>
+      <span>1 hành trình · mới</span>
+    </div>
+    <div class="bp-route">
+      <span class="code">WAO</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2.5 1.5V22l4-1 4 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      <span class="code">FRV</span>
+    </div>
+    <div class="bp-sub">Từ  Thái · Người Bạn của các Bạn · </div>
+    <h1 class="bp-title">Chúng ta cùng nhau,<br><em>ôn lại vài kỷ niệm</em> đã.</h1>
+    <p class="bp-desc">Một chút thời gian ngồi lại, đi qua từng khoảnh khắc của tụi mình </p>
+  </div>
+  <div class="scroll-cue">
+    <span>Cuộn xuống</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ===================== MEMORY SECTIONS (render bằng JS) ===================== -->
+<div id="memories-container"></div>
+
+<!-- ===================== SLIDER SECTION ===================== -->
+<section class="slider-screen">
+  <div class="stars"></div>
+  <div class="slider-screen-inner">
+    <div class="gate-badge slider-header reveal">Gate còn lại của · Kỷ niệm</div>
+    <h2 class="slider-heading reveal"> <em> Các kỷ niệm còn lại của tụi mình </em></h2>
+    <div class="farewell-slider reveal" id="farewellSlider">
+      <button class="slider-btn prev" aria-label="Ảnh trước">‹</button>
+      <div class="slider-window">
+        <div class="slider-track"></div>
+      </div>
+      <button class="slider-btn next" aria-label="Ảnh sau">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAREWELL ===================== -->
+<section class="farewell">
+  <div class="stars"></div>
+
+  <div class="gate-badge">Gate cuối · Boarding</div>
+  <h2 class="farewell-title reveal">Hẹn gặp lại, <em>tụi mình nhé</em></h2>
+  <div class="farewell-sub reveal">Từ Thái · Người Bạn của các Bạn ·</div>
+
+  <div class="farewell-photo reveal" id="farewellPhoto"></div>
+
+  <div class="letter reveal">
+    <p>Gửi <span class="names">Tuyền, Kiệt, Minh, Thắm, Nghi, Nhi, Xuyên, Hà, Tỷ, Phong, Thư và Thùy</span>,</p>
+    <p>Sau khi ôn lại kỷ niệm xong thấy cuộc hành trình của tụi mình như nào nè, cũng đẹp đúng không.nhớ ngày nào còn ngồi học bài,những ngày thứ 6 cuối tuần học xong đi cafe cùng nhau, mà giờ mỗi người một nơi, một hướng.
+       thời gian trôi nhanh thật,nhóm cũng ít cãi vã chắc lần gần nhất là lúc Kiệt về Việt Nam, lúc đó tưởng giải tán luôn á, nhưng may là tụi mình vẫn còn đi cùng nhau tới bây giờ.
+       Cảm ơn tụi mình vì tất cả những lần vui cùng nhau, những lần ngồi tâm sự cùng nhau,tất cả những lần vô lý của nhau và Cảm ơn vì còn đi cùng nhau tới bây giờ nhưng.</p>
+    <p>Ai cũng có một tuổi trẻ, ai cũng có một hành trình của riêng mình và tui cũng vậy, tui sẽ có một hành trình mới ở một đất nước mới và vì thế chúng ta sẽ tạm dừng cuộc hành trình mà mình đã đi cùng với nhau từ trước tới bây giờ một thời gian nhé....</p>  
+    <p>có lẽ sẽ rất lâu nữa mới được gặp lại nhau đó hy vọng 1 ngày nào đó sẽ lại gặp nhau đầy đủ để có 1 chuyến đi chơi Đà Lạt như trước đây....</p>
+    <p class="signoff">— Thái</p>
+  </div>
+
+  <div class="footer-note">made by Thái, before boarding · 2026</div>
+</section>
+
+<!-- ===================== SLIDER SECTION ===================== -->
+
+  <div class="music-player" id="musicPlayer" aria-hidden="false">
+    <button class="btn-play" id="musicToggle" title="Play">▶</button>
+    <div class="label" id="musicLabel">Nhạc nền (thêm file: assets/music/background-music.mp3)</div>
+    <div class="controls">
+      <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+      <button id="musicMute" title="Mute" aria-pressed="false">🔈</button>
+    </div>
+  </div>
+
+  <script>
+/* =========================================================================
+   CẤU HÌNH KỶ NIỆM — chỉnh ở đây là đủ, không cần đụng phần HTML/CSS bên trên.
+
+   Mỗi phần tử:
+     title    : tiêu đề ngắn
+     caption  : đoạn kể lại, có thể để <strong>tên bạn</strong> để in đậm
+     type     : "image" | "video"
+     src      : đường dẫn file ảnh/video (đặt file vào thư mục assets/)
+     mood     : "playful" | "turn" | "emotional"  (đổi tông màu nền)
+========================================================================= */
+const MEMORIES = [
+  {
+    title: "Thời Học Sinh Cấp 3 Của Chúng Ta nè",
+    caption: "Thời này quậy như giặc vậy á, chơi bột đồ nè người thì toàn bột về tắm gần chết  Vậy mà Thoáng cái giờ đã mỗi người một ước mơ mỗi người một hướng rồi. Có người chọn học tiếp, có người đi làm, có người theo đuổi đam mê, nhưng tất cả đều mang theo ký ức chung  những ngày tháng cấp 3 rực rỡ. Thời gian trôi nhanh thật, nhưng tình bạn và những kỷ niệm ấy sẽ mãi là hành trang quý giá.<Strong> Sau này và bây giờ khi nhìn lại, chắc chắn chúng ta sẽ mỉm cười vì đã từng có một tuổi trẻ hết mình. </strong>",
+    type: "image",
+    src: "assets/memory-01.jpg",
+    mood: "playful"
+  },
+  {
+    title: "Cùng Nhau Ôn Thi Trung Học Phổ Thông Quốc Gia Nè",
+    caption: "một khoảng thời gian vừa mệt vừa vui. Tối nào cũng hẹn nhau call meet.mà có khi ngồi tám chuyện trước rồi mới học xong rồi đói đứa thì ăn mì, đứa thì ăn hủ tíu. <strong>Thoáng cái đã 4 năm trôi qua, giờ ai cũng có hướng đi riêng, nhưng nhớ lại những buổi tối ấy vẫn thấy nhớ. Dù áp lực thi cử nặng nề, nhưng chính những khoảnh khắc cùng nhau ăn uống, trò chuyện cùng nhau học đã tạo nên một kỷ niệm đáng nhớ. Hy vọng sau này chúng ta vẫn sẽ là 1 nhóm và tạo nên nhiều kỷ niệm đẹp hơn nữa.</strong>",
+    type: "image",
+    src: "assets/memory-02.jpg",
+    mood: "playful"
+  },
+  {
+    title: "Lúc Này Vừa Thi Xong Trung Học Phổ Thông Quốc Gia Nè ",
+    caption: "một cột mốc mà ai cũng từng hồi hộp chờ đợi. Cảm giác nhẹ nhõm như trút được gánh nặng, xen lẫn niềm vui và sự háo hức khi biết rằng trước mắt là chuyến đi Đà Lạt đang chờ <strong>Hy vọng rằng sau này, khi mỗi người đã có những hướng đi riêng, chúng ta vẫn sẽ tìm được cơ hội để lại cùng nhau lên đường.</strong>",
+    type: "image",
+    src: "assets/memory-03.jpg",
+    mood: "playful"
+  },
+  {
+    title: "Lúc Này Đi Đà Lạt nè, Ai Cũng Mặc Đồ Đẹp.",
+    caption: "Lúc này đứa nào cũng như mang nguyên cái nhà đi vậy vali toàn đồ là đồ, chắc sốc nhất là tui chứ gì ai cũng sốc luôn mà bình thường mặc áo đá banh nay lại diện đồ hehe <strong>  hi vọng sau này sẽ có cơ hội làm các bạn bất ngờ tiếp nhá. </strong>",
+    type: "image",
+    src: "assets/memory-04.jpg",
+    mood: "turn"
+  },
+  {
+    title: "Lúc Này Đại Học,Đi Photo Booth Chụp Ảnh  Nhóm Nè",
+    caption: "Đi cái này thì đúng là hơi tốn tiền thật, nhưng nhìn lại những tấm ảnh nhóm lung linh thì thấy xứng đáng vô cùng. Mỗi bức ảnh đều lưu giữ khoảnh khắc tuổi trẻ, tình bạn và sự gắn kết. Sau này chắc chắn sẽ còn nhiều dịp để tụ tập. <strong>Hy vọng tương lai chúng ta vẫn giữ được sự nhiệt tình, vẫn có thể cùng nhau đi chơi, chụp ảnh, tạo thêm thật nhiều kỷ niệm đẹp. Những tấm ảnh hôm nay sẽ là minh chứng cho một thời thanh xuân rực rỡ</strong>",
+    type: "image",
+    src: "assets/memory-05.jpg",
+    mood: "turn"
+  },
+   {
+    title: "Lúc Này Đại Học,Đi Hadilao Nè",
+    caption: "Đặt bàn xong toàn người dây thun tôi phải tới lấy bàn trước trời ơi là trời.Nhìn lại thì thấy những lần tụ tập như vậy mới là thứ làm cho thời sinh viên thêm phần ý nghĩa.  <strong>Giữa những ngày học hành bận rộn, chúng ta vẫn có những buổi tối cả nhóm ngồi lại, ăn uống, cười nói, và tạo ra những kỷ niệm mà sau này nghĩ lại vẫn thấy vui. </strong>",
+    type: "image",
+    src: "assets/memory-06.jpg",
+    mood: "emotional"
+  },
+  {
+    title: "Ra Sân Bay Tiễn Bạn Nghi Đi Mỹ Nè",
+    caption: "Trời ơi đưa bạn đi mà khóc quá trời khóc, Không khí vừa vui vừa buồn, ai cũng nói cười nhưng trong lòng thì có chút luyến tiếc. Đứng chờ ở cổng, tụi mình chụp hình kỷ niệm,<strong>Đó là một khoảnh khắc vừa đáng nhớ vừa khó quên. Không phải vì có gì đặc biệt cầu kỳ, mà vì nó đánh dấu một bước ngoặt từ nay nhóm bạn sẽ thiếu đi một người trong những buổi tụ tập.</strong>",
+    type: "image",
+    src: "assets/memory-07.jpg",
+    mood: "emotional"
+  },
+  {
+    title: "Ăn Tết Tây Ở Nhà Bạn Thắm Nè",
+    caption: "Lúc Này ăn tết Tây ở nhà Thắm phải trốn về, xong ngủ lại <strong> Buổi đó càng đặc biệt hơn vì sát ngày Kiệt chuẩn bị bay sang Đức. Thế nên cả nhóm vừa vui vừa có chút luyến tiếc, ai cũng muốn tận dụng thời gian để chơi cùng nhau thêm một chút. </strong>",
+    type: "image",
+    src: "assets/memory-08.jpg",
+    mood: "emotional"
+  },
+  {
+    title: "Ra Sân Bay Tiễn Bạn Kiệt Đi Đức Nè",
+    caption: "Lúc này ra sân bay tiễn <strong>Kiệt</strong> đi Đức mà khóc quá trời khóc<strong>Trời ơi bận đi học không có đi được tiếc dữ luôn huhu </strong> Buổi tiễn hôm đó vừa vui vừa buồn, nhưng chắc chắn là một trong những kỷ niệm rõ ràng nhất của nhóm. Nó đánh dấu một bước ngoặt, khi một người bạn thân rời đi để bắt đầu hành trình mới, còn tụi mình thì tiếp tục ở lại, giữ lại những khoảnh khắc này .",
+    type: "image",
+    src: "assets/memory-09.jpg",
+    mood: "emotional"
+  },
+   {
+    title: "Ra Sân Bay Tiễn Bạn Tỷ Đi Nga Nè",
+    caption: "Lúc này ra sân bay tiễn <strong>Tỷ</strong> đi Nga nè <strong>cùng lý do ở trên huhu</strong> thêm một người bạn chuẩn bị bắt đầu hành trình mới và nhóm sẽ lại đi một người trong những buổi gặp gỡ.",
+    type: "image",
+    src: "assets/memory-10.jpg",
+    mood: "playful"
+  },
+  {
+    title: "Dự Lễ Tốt Nghiệp Của Bạn Thắm  Nè",
+    caption: "Phát súng tốt nghiệp đầu tiên trong nhóm là <strong>Thắm</strong>  không khí vẫn rất vui. Cả nhóm tranh thủ chụp hình, chúc mừng, rồi nói nhau rằng sau này sẽ còn nhiều lần đi dự lễ tốt nghiệp nữa.  <strong>Bao đêm chạy deadline, ôn thi vất vả cuối cùng cũng đổi lấy nụ cười rạng rỡ hôm nay. Tự hào về cậu thật nhiều, sang chặng đường mới phải thật thành công nhé!</strong> ",
+    type: "image",
+    src: "assets/memory-11.jpg",
+    mood: "turn"
+  },
+  {
+    title: "Lễ Tốt Nghiệp của bạn Thùy nè",
+    caption: "Lúc này tự nhiên bị phía bên trường kiểm tra tiếng nên không đi được tiếc lắm luôn <strong>xin lỗi bé Thùy nhiều lắmm chúc bé Thùy có một hành trình mới đầy sự vui vẻ và hạnh phúc nhaa.Mong bạn luôn đủ can đảm để thử những điều mới mẻ và đủ kiên nhẫn với bản thân trong những ngày mọi thứ chưa đi đúng kế hoạch.</strong>  ",
+    type: "image",
+    src: "assets/memory-12.jpg",
+    mood: "turn"
+  },
+  {
+    title: "Lễ Tốt Nghiệp của bạn Thư nè",
+    caption: "chúc mừng Thư tốt nghiệp nha <strong>Đường đời phía trước sẽ có lúc phẳng lặng, có lúc nhiều ngã rẽ, nhưng chúc Thư luôn đủ bản lĩnh để theo đuổi điều mình tin tưởng và đủ bình yên để tận hưởng từng bước đi và có 1 hành trình mới đầy suông sẻ và luôn tươi cười nhaa. </strong>",
+    type: "image",
+    src: "assets/memory-13.jpg",
+    mood: "turn"
+  },
+  {
+    title: "Lễ Tốt Nghiệp của bạn Hà nè",
+    caption: "chúc mừng Hà tốt nghiệp nha <strong>Thanh xuân trên giảng đường đã trọn vẹn, giờ là lúc viết tiếp câu chuyện của sự trưởng thành. Chúc Hà luôn giữ được sự tò mò, lòng nhiệt huyết và thành công trên con đường mình đã chọn nhaa. </strong>",
+    type: "image",
+    src: "assets/memory-14.jpg",
+    mood: "emotional"
+  },
+  {
+    title: "Lễ Tốt Nghiệp của bạn Tuyền nè",
+    caption: "chúc mừng Tuyền tốt nghiệp nha <strong>Chúc mừng bạn đã khép lại hành trình sinh viên một cách trọn vẹn và rực rỡ nhất. ất cả hôm nay đã hóa thành niềm tự hào. Bước sang chương mới sau ngày tốt nghiệp, chúc bạn luôn giữ được ngọn lửa đam mê ban đầu, đi qua mọi thử thách với sự điềm tĩnh và gặt hái thành công bằng chính thực lực của mình. </strong>",
+    type: "image",
+    src: "assets/memory-15.jpg",
+    mood: "emotional"
+  },
+  {
+    title: "OTP Đời Đầu Của Nhóm Đồ Đó",
+    caption: "Cũng không biết ai ghép cặp <strong>Tui</strong> với <strong>Thắm</strong> luôn á trời  ",
+    type: "image",
+    src: "assets/memory-16.jpg",
+    mood: "emotional"
+  },
+  
+];
+
+const FAREWELL_PHOTO = {
+  type: "image",
+  src: "assets/farewell-group.jpg"
+};
+
+const FAREWELL_SLIDES = [
+  {
+    title: "Ảnh cuối 01",
+    type: "image",
+    src: "assets/extra-01.jpg"
+  },
+  {
+    title: "Ảnh cuối 02",
+    type: "image",
+    src: "assets/extra-02.jpg"
+  },
+  {
+    title: "Ảnh cuối 03",
+    type: "image",
+    src: "assets/extra-03.jpg"
+  },
+  {
+    title: "Ảnh cuối 04",
+    type: "image",
+    src: "assets/extra-04.jpg"
+  },
+   {
+    title: "Ảnh cuối 05",
+    type: "image",
+    src: "assets/extra-05.jpg"
+  },
+  {
+    title: "Ảnh cuối 06",
+    type: "image",
+    src: "assets/extra-06.jpg"
+  },
+  {
+    title: "Ảnh cuối 07",
+    type: "image",
+    src: "assets/extra-07.jpg"
+  },
+  {
+    title: "Ảnh cuối 08",
+    type: "image",
+    src: "assets/extra-08.jpg"
+  },
+  {
+    title: "Ảnh cuối 09",
+    type: "image",
+    src: "assets/extra-09.jpg"
+  },
+  {
+    title: "Ảnh cuối 10",
+    type: "image",
+    src: "assets/extra-10.jpg"
+  },
+   {
+    title: "Ảnh cuối 11",
+    type: "image",
+    src: "assets/extra-11.jpg"
+  },
+  {
+    title: "Ảnh cuối 12",
+    type: "image",
+    src: "assets/extra-12.jpg"
+  },
+  {
+    title: "Ảnh cuối 13",
+    type: "image",
+    src: "assets/extra-13.jpg"
+  },
+   {
+    title: "Ảnh cuối 14",
+    type: "image",
+    src: "assets/extra-14.jpg"
+  },
+   {
+    title: "Ảnh cuối 15",
+    type: "image",
+    src: "assets/extra-15.jpg"
+  },
+  {
+    title: "Ảnh cuối 16",
+    type: "image",
+    src: "assets/extra-16.jpg"
+  },
+  {
+    title: "Ảnh cuối 17",
+    type: "image",
+    src: "assets/extra-18.jpg"
+  },
+  {
+    title: "Ảnh cuối 18",
+    type: "image",
+    src: "assets/extra-17.jpg"
+  },
+   {
+    title: "Ảnh cuối 19",
+    type: "image",
+    src: "assets/extra-19.jpg"
+  },
+   {
+    title: "Ảnh cuối 20",
+    type: "image",
+    src: "assets/extra-20.jpg"
+  },
+  {
+    title: "Ảnh cuối 21",
+    type: "image",
+    src: "assets/extra-21.jpg"
+  },
+  ,
+  {
+    title: "Ảnh cuối 22",
+    type: "image",
+    src: "assets/extra-22.jpg"
+  },
+  {
+    title: "Ảnh cuối 23",
+    type: "image",
+    src: "assets/extra-24.jpg"
+  }
+,
+  {
+    title: "Ảnh cuối 24",
+    type: "image",
+    src: "assets/extra-23.jpg"
+  }
+  ,
+  {
+    title: "Ảnh cuối 25",
+    type: "image",
+    src: "assets/extra-25.jpg"
+  }
+  ,
+  {
+    title: "Ảnh cuối 26",
+    type: "image",
+    src: "assets/extra-26.jpg"
+  }
+  
+
+];
+
+function initFarewellSlider(){
+  const slider = document.getElementById('farewellSlider');
+  if(!slider || !FAREWELL_SLIDES.length) return;
+  const track = slider.querySelector('.slider-track');
+  let currentIndex = 0;
+
+  FAREWELL_SLIDES.forEach(item => {
+    const slide = createMedia(item, 'slider-item');
+    track.appendChild(slide);
+  });
+
+  function updateSlider(){
+   const slides = Array.from(track.children);
+   if(!slides.length) return;
+   const sliderWindow = slider.querySelector('.slider-window');
+   const activeSlide = slides[currentIndex];
+   slides.forEach((slide, i) => {
+     slide.classList.toggle('active', i === currentIndex);
+   });
+   if(activeSlide){
+     const targetLeft = activeSlide.offsetLeft - (sliderWindow.clientWidth - activeSlide.offsetWidth) / 2;
+     requestAnimationFrame(() => {
+       sliderWindow.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+     });
+   }
+  }
+
+  let autoSlideTimer = setInterval(() => {
+   currentIndex = (currentIndex + 1) % FAREWELL_SLIDES.length;
+   updateSlider();
+  }, 5200);
+
+  function resetAutoSlide(){
+   clearInterval(autoSlideTimer);
+   autoSlideTimer = setInterval(() => {
+     currentIndex = (currentIndex + 1) % FAREWELL_SLIDES.length;
+     updateSlider();
+   }, 5200);
+  }
+
+  slider.querySelector('.slider-btn.prev').addEventListener('click', () => {
+   currentIndex = (currentIndex - 1 + FAREWELL_SLIDES.length) % FAREWELL_SLIDES.length;
+   updateSlider();
+   resetAutoSlide();
+  });
+
+  slider.querySelector('.slider-btn.next').addEventListener('click', () => {
+   currentIndex = (currentIndex + 1) % FAREWELL_SLIDES.length;
+   updateSlider();
+   resetAutoSlide();
+  });
+
+  updateSlider();
+}
+
+function mountFarewellPhoto(){
+  const farewellPhoto = document.getElementById('farewellPhoto');
+  if(!farewellPhoto) return;
+  farewellPhoto.appendChild(createMedia(FAREWELL_PHOTO));
+}
+
+/* ========================= RENDER ========================= */
+function createMedia(item, extraClass){
+  const wrapper = document.createElement('div');
+  wrapper.className = 'media-frame' + (extraClass ? ' ' + extraClass : '');
+
+  if(item.type === 'video'){
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'none';
+    const source = document.createElement('source');
+    source.src = item.src;
+    video.appendChild(source);
+    video.addEventListener('error', () => showPlaceholder(wrapper, item), true);
+    wrapper.appendChild(video);
+  } else {
+    const img = document.createElement('img');
+    img.alt = item.title || '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => showPlaceholder(wrapper, item), { once:true });
+    img.src = item.src;
+    wrapper.appendChild(img);
+  }
+  return wrapper;
+}
+
+function showPlaceholder(wrapper, item){
+  wrapper.classList.add('is-placeholder');
+  wrapper.innerHTML = `
+    <div class="placeholder">
+      <span class="placeholder-icon">${item.type === 'video' ? '🎬' : '📷'}</span>
+      <span class="placeholder-text">Thêm ${item.type === 'video' ? 'video' : 'ảnh'} tại<br><code>${item.src}</code></span>
+    </div>`;
+}
+
+const container = document.getElementById('memories-container');
+
+MEMORIES.forEach((item, i) => {
+  const section = document.createElement('section');
+  section.className = `memory-section mood-${item.mood} ${i % 2 === 1 ? 'reverse' : ''}`;
+  section.dataset.gate = String(i + 1).padStart(2, '0');
+
+  const grid = document.createElement('div');
+  grid.className = 'memory-grid';
+
+  const media = createMedia(item);
+  media.classList.add('reveal');
+
+  const text = document.createElement('div');
+  text.className = 'memory-text reveal';
+  text.innerHTML = `
+    <div class="gate-badge">Gate ${String(i + 1).padStart(2, '0')} · Kỷ niệm ${i + 1}/${MEMORIES.length}</div>
+    <div class="mtitle">${item.title}</div>
+    <div class="mcaption">${item.caption}</div>
+  `;
+
+  grid.appendChild(media);
+  grid.appendChild(text);
+  section.appendChild(grid);
+  container.appendChild(section);
+});
+
+initFarewellSlider();
+mountFarewellPhoto();
+
+/* ========================= SCROLL LOCK UNTIL FIRST CLICK ========================= */
+const scrollLock = (() => {
+  let unlocked = false;
+
+  function enableScroll(){
+    if(unlocked) return;
+    unlocked = true;
+    document.body.classList.add('scroll-enabled');
+    document.documentElement.classList.add('scroll-enabled');
+    document.removeEventListener('pointerdown', enableScroll);
+    document.removeEventListener('touchstart', enableScroll);
+    document.removeEventListener('click', enableScroll);
+  }
+
+  document.addEventListener('pointerdown', enableScroll, { passive: true });
+  document.addEventListener('touchstart', enableScroll, { passive: true });
+  document.addEventListener('click', enableScroll, { passive: true });
+
+  return { enableScroll };
+})();
+
+/* ========================= SCROLL REVEAL ========================= */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('is-visible'); });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+/* ===================== MUSIC PLAYER SCRIPT ===================== */
+(function(){
+  const AUDIO_SRC = 'assets/music/background-music.mp3';
+  const FINAL_AUDIO_SRC = 'assets/music/final-music.mp3';
+  const audio = new Audio();
+  audio.src = AUDIO_SRC;
+  audio.loop = true;
+  audio.preload = 'metadata';
+  const finalAudio = new Audio();
+  finalAudio.src = FINAL_AUDIO_SRC;
+  finalAudio.loop = true;
+  finalAudio.preload = 'auto';
+  let currentTrack = 'normal';
+
+  function setTrack(trackName){
+    if(trackName === currentTrack) return;
+
+    const previousAudio = currentTrack === 'final' ? finalAudio : audio;
+    const nextAudio = trackName === 'final' ? finalAudio : audio;
+    const wasPlaying = !previousAudio.paused;
+    previousAudio.pause();
+    previousAudio.currentTime = 0;
+
+    currentTrack = trackName;
+    nextAudio.muted = previousAudio.muted;
+    nextAudio.volume = parseFloat(vol.value);
+
+    if(wasPlaying){
+      nextAudio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    }
+
+    setPlaying(wasPlaying);
+    label.textContent = trackName === 'final'
+      ? (wasPlaying ? 'Nhạc gate cuối đang phát' : 'Nhạc gate cuối (đang tạm dừng)')
+      : (wasPlaying ? 'Đang phát' : 'Nhạc nền (đang tạm dừng)');
+  }
+
+  const btn = document.getElementById('musicToggle');
+  const vol = document.getElementById('musicVolume');
+  const mute = document.getElementById('musicMute');
+  const label = document.getElementById('musicLabel');
+
+  function setPlaying(isPlaying){
+    btn.textContent = isPlaying ? '⏸' : '▶';
+    btn.title = isPlaying ? 'Pause' : 'Play';
+  }
+
+  // restore last volume if present
+  try{
+    const stored = localStorage.getItem('mem_music_volume');
+    if(stored !== null){
+      const volume = parseFloat(stored);
+      audio.volume = volume;
+      finalAudio.volume = volume;
+      vol.value = stored;
+    }else{
+      audio.volume = parseFloat(vol.value);
+      finalAudio.volume = parseFloat(vol.value);
+    }
+  }catch(e){
+    audio.volume = parseFloat(vol.value);
+    finalAudio.volume = parseFloat(vol.value);
+  }
+
+  // Attempt audible autoplay first; if blocked, fallback to muted autoplay.
+  (async function tryAutoplay(){
+    try{
+      audio.muted = false;
+      await audio.play();
+      setPlaying(true);
+      label.textContent = 'Đang phát';
+    }catch(e){
+      console.warn('Autoplay unmuted blocked, trying muted autoplay', e);
+      try{
+        audio.muted = true;
+        await audio.play();
+        setPlaying(true);
+        mute.textContent = '🔇';
+        mute.setAttribute('aria-pressed', 'true');
+        label.textContent = 'Đang phát (tắt tiếng) — chạm để bật âm';
+
+        // On first user gesture, unmute and play audible
+        const onFirstGesture = async ()=>{
+          const activeAudio = currentTrack === 'final' ? finalAudio : audio;
+          audio.muted = false;
+          finalAudio.muted = false;
+          try{ await activeAudio.play(); }catch(e){}
+          mute.textContent = '🔈';
+          mute.setAttribute('aria-pressed', 'false');
+          label.textContent = currentTrack === 'final' ? 'Nhạc gate cuối đang phát' : 'Đang phát';
+          setPlaying(true);
+          window.removeEventListener('pointerdown', onFirstGesture);
+          window.removeEventListener('keydown', onFirstGesture);
+        };
+        window.addEventListener('pointerdown', onFirstGesture, { once:true });
+        window.addEventListener('keydown', onFirstGesture, { once:true });
+      }catch(err){
+        console.warn('Muted autoplay also failed:', err);
+        label.textContent = 'Nhấn ▶ để bật nhạc (trình duyệt chặn autoplay)';
+      }
+    }
+  })();
+
+  btn.addEventListener('click', async () => {
+    try{
+      const activeAudio = currentTrack === 'final' ? finalAudio : audio;
+      if(activeAudio.paused){
+        await activeAudio.play();
+        setPlaying(true);
+        label.textContent = currentTrack === 'final' ? 'Nhạc gate cuối đang phát' : 'Đang phát';
+      } else {
+        activeAudio.pause();
+        setPlaying(false);
+        label.textContent = currentTrack === 'final' ? 'Nhạc gate cuối (đang tạm dừng)' : 'Nhạc nền (đang tạm dừng)';
+      }
+    }catch(e){
+      console.warn('Audio play prevented:', e);
+      label.textContent = 'Nhấn vào đây để bật nhạc (trình duyệt chặn autoplay)';
+    }
+  });
+
+  vol.addEventListener('input', (e)=>{
+    const volume = parseFloat(e.target.value);
+    audio.volume = volume;
+    finalAudio.volume = volume;
+  });
+
+  mute.addEventListener('click', ()=>{
+    audio.muted = !audio.muted;
+    finalAudio.muted = audio.muted;
+    mute.textContent = audio.muted ? '🔇' : '🔈';
+    mute.setAttribute('aria-pressed', String(audio.muted));
+  });
+
+  audio.addEventListener('error', ()=>{
+    label.textContent = `Không tìm thấy file: ${AUDIO_SRC} — thêm file vào thư mục assets/music/`;
+  });
+  finalAudio.addEventListener('error', ()=>{
+    label.textContent = `Không tìm thấy file: ${FINAL_AUDIO_SRC} — thêm file vào thư mục assets/music/`;
+  });
+
+  audio.addEventListener('volumechange', ()=>{
+    try{ localStorage.setItem('mem_music_volume', String(audio.volume)); }catch(e){}
+  });
+
+  function enableAudioForUserAction(){
+    const activeAudio = currentTrack === 'final' ? finalAudio : audio;
+    if(activeAudio.muted){
+      activeAudio.muted = false;
+      finalAudio.muted = false;
+      audio.muted = false;
+      mute.textContent = '🔈';
+      mute.setAttribute('aria-pressed', 'false');
+      label.textContent = currentTrack === 'final' ? 'Nhạc gate cuối đang phát' : 'Đang phát';
+    }
+    if(activeAudio.paused){
+      activeAudio.play().then(() => setPlaying(true)).catch(() => {});
+    } else {
+      setPlaying(true);
+    }
+  }
+
+  const finalGateBadge = document.querySelector('.farewell > .gate-badge');
+  if(finalGateBadge){
+    let hasReachedFinalGate = false;
+    let scrollFrame = null;
+
+    function syncFinalGateTrack(){
+      scrollFrame = null;
+      const badgeRect = finalGateBadge.getBoundingClientRect();
+
+      if(badgeRect.top <= window.innerHeight){
+        hasReachedFinalGate = true;
+      }else if(badgeRect.top > window.innerHeight * 0.65){
+        hasReachedFinalGate = false;
+      }
+
+      setTrack(hasReachedFinalGate ? 'final' : 'normal');
+    }
+
+    syncFinalGateTrack();
+    window.addEventListener('scroll', () => {
+      if(scrollFrame) return;
+      scrollFrame = requestAnimationFrame(syncFinalGateTrack);
+    }, { passive:true });
+  }
+
+  // keyboard shortcut: M to mute/unmute
+  window.addEventListener('keydown', (e)=>{
+    if(e.key.toLowerCase() === 'm'){
+      mute.click();
+      return;
+    }
+    if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)){
+      enableAudioForUserAction();
+    }
+  });
+
+  window.addEventListener('wheel', enableAudioForUserAction, { passive:true });
+  window.addEventListener('touchstart', enableAudioForUserAction, { passive:true });
+
+})();
+</script>
+</body>
+</html>
