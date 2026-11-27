@@ -539,6 +539,7 @@ revealEls.forEach(el => io.observe(el));
   finalAudio.loop = true;
   finalAudio.preload = 'auto';
   let currentTrack = 'normal';
+  let isMuted = false;
 
   function setTrack(trackName){
     if(trackName === currentTrack) return;
@@ -550,7 +551,7 @@ revealEls.forEach(el => io.observe(el));
     previousAudio.currentTime = 0;
 
     currentTrack = trackName;
-    nextAudio.muted = previousAudio.muted;
+    nextAudio.muted = isMuted;
     nextAudio.volume = parseFloat(vol.value);
 
     if(wasPlaying){
@@ -596,6 +597,7 @@ revealEls.forEach(el => io.observe(el));
       console.warn('Autoplay unmuted blocked, trying muted autoplay', e);
       try{
         audio.muted = true;
+        isMuted = true;
         await audio.play();
         setPlaying(true);
         mute.textContent = '🔇';
@@ -604,6 +606,7 @@ revealEls.forEach(el => io.observe(el));
         // On first user gesture, unmute and play audible
         const onFirstGesture = async ()=>{
           const activeAudio = currentTrack === 'final' ? finalAudio : audio;
+          isMuted = false;
           audio.muted = false;
           finalAudio.muted = false;
           try{ await activeAudio.play(); }catch(e){}
@@ -643,10 +646,11 @@ revealEls.forEach(el => io.observe(el));
   });
 
   mute.addEventListener('click', ()=>{
-    audio.muted = !audio.muted;
-    finalAudio.muted = audio.muted;
-    mute.textContent = audio.muted ? '🔇' : '🔈';
-    mute.setAttribute('aria-pressed', String(audio.muted));
+    isMuted = !isMuted;
+    audio.muted = isMuted;
+    finalAudio.muted = isMuted;
+    mute.textContent = isMuted ? '🔇' : '🔈';
+    mute.setAttribute('aria-pressed', String(isMuted));
   });
 
   audio.addEventListener('error', ()=>{
@@ -662,13 +666,9 @@ revealEls.forEach(el => io.observe(el));
 
   function enableAudioForUserAction(){
     const activeAudio = currentTrack === 'final' ? finalAudio : audio;
-    if(activeAudio.muted){
-      activeAudio.muted = false;
-      finalAudio.muted = false;
-      audio.muted = false;
-      mute.textContent = '🔈';
-      mute.setAttribute('aria-pressed', 'false');
-    }
+    activeAudio.muted = isMuted;
+    finalAudio.muted = isMuted;
+    audio.muted = isMuted;
     if(activeAudio.paused){
       activeAudio.play().then(() => setPlaying(true)).catch(() => {});
     } else {
