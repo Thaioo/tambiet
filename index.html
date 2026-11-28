@@ -219,7 +219,7 @@ const MEMORIES = [
   },
   {
     title: "OTP Đời Đầu Của Nhóm Đồ Đó",
-    caption: "Cũng không biết ai ghép cặp <strong>Tui</strong> với <strong>Thắm</strong> luôn á trời  ",
+    caption: "Cũng không biết ai ghép cặp <strong>Tui</strong> với <strong>Thắm</strong> luôn á trời!!  ",
     type: "image",
     src: "assets/memory-16.jpg",
     mood: "emotional"
@@ -540,13 +540,13 @@ revealEls.forEach(el => io.observe(el));
   finalAudio.preload = 'auto';
   let currentTrack = 'normal';
   let isMuted = false;
+  let shouldPlay = false;
 
   function setTrack(trackName){
     if(trackName === currentTrack) return;
 
     const previousAudio = currentTrack === 'final' ? finalAudio : audio;
     const nextAudio = trackName === 'final' ? finalAudio : audio;
-    const wasPlaying = !previousAudio.paused;
     previousAudio.pause();
     previousAudio.currentTime = 0;
 
@@ -554,11 +554,11 @@ revealEls.forEach(el => io.observe(el));
     nextAudio.muted = isMuted;
     nextAudio.volume = parseFloat(vol.value);
 
-    if(wasPlaying){
+    if(shouldPlay){
       nextAudio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
     }
 
-    setPlaying(wasPlaying);
+    setPlaying(shouldPlay);
   }
 
   const btn = document.getElementById('musicToggle');
@@ -592,6 +592,7 @@ revealEls.forEach(el => io.observe(el));
     try{
       audio.muted = false;
       await audio.play();
+      shouldPlay = true;
       setPlaying(true);
     }catch(e){
       console.warn('Autoplay unmuted blocked, trying muted autoplay', e);
@@ -599,6 +600,7 @@ revealEls.forEach(el => io.observe(el));
         audio.muted = true;
         isMuted = true;
         await audio.play();
+        shouldPlay = true;
         setPlaying(true);
         mute.textContent = '🔇';
         mute.setAttribute('aria-pressed', 'true');
@@ -607,6 +609,7 @@ revealEls.forEach(el => io.observe(el));
         const onFirstGesture = async ()=>{
           const activeAudio = currentTrack === 'final' ? finalAudio : audio;
           isMuted = false;
+          shouldPlay = true;
           audio.muted = false;
           finalAudio.muted = false;
           try{ await activeAudio.play(); }catch(e){}
@@ -614,9 +617,13 @@ revealEls.forEach(el => io.observe(el));
           mute.setAttribute('aria-pressed', 'false');
           setPlaying(true);
           window.removeEventListener('pointerdown', onFirstGesture);
+          window.removeEventListener('click', onFirstGesture);
+          window.removeEventListener('touchstart', onFirstGesture);
           window.removeEventListener('keydown', onFirstGesture);
         };
         window.addEventListener('pointerdown', onFirstGesture, { once:true });
+        window.addEventListener('click', onFirstGesture, { once:true });
+        window.addEventListener('touchstart', onFirstGesture, { once:true, passive:true });
         window.addEventListener('keydown', onFirstGesture, { once:true });
       }catch(err){
         console.warn('Muted autoplay also failed:', err);
@@ -628,9 +635,16 @@ revealEls.forEach(el => io.observe(el));
     try{
       const activeAudio = currentTrack === 'final' ? finalAudio : audio;
       if(activeAudio.paused){
+        isMuted = false;
+        shouldPlay = true;
+        audio.muted = false;
+        finalAudio.muted = false;
+        mute.textContent = '🔈';
+        mute.setAttribute('aria-pressed', 'false');
         await activeAudio.play();
         setPlaying(true);
       } else {
+        shouldPlay = false;
         activeAudio.pause();
         setPlaying(false);
       }
@@ -669,9 +683,9 @@ revealEls.forEach(el => io.observe(el));
     activeAudio.muted = isMuted;
     finalAudio.muted = isMuted;
     audio.muted = isMuted;
-    if(activeAudio.paused){
+    if(shouldPlay && activeAudio.paused){
       activeAudio.play().then(() => setPlaying(true)).catch(() => {});
-    } else {
+    } else if(shouldPlay){
       setPlaying(true);
     }
   }
@@ -714,6 +728,8 @@ revealEls.forEach(el => io.observe(el));
 
   window.addEventListener('wheel', enableAudioForUserAction, { passive:true });
   window.addEventListener('touchstart', enableAudioForUserAction, { passive:true });
+  window.addEventListener('pointerdown', enableAudioForUserAction, { passive:true });
+  window.addEventListener('click', enableAudioForUserAction);
 
 })();
 </script>
