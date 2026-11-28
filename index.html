@@ -582,6 +582,13 @@ revealEls.forEach(el => io.observe(el));
       audio.volume = parseFloat(vol.value);
       finalAudio.volume = parseFloat(vol.value);
     }
+    if(localStorage.getItem('mem_music_muted') === 'true'){
+      isMuted = true;
+      audio.muted = true;
+      finalAudio.muted = true;
+      mute.textContent = '🔇';
+      mute.setAttribute('aria-pressed', 'true');
+    }
   }catch(e){
     audio.volume = parseFloat(vol.value);
     finalAudio.volume = parseFloat(vol.value);
@@ -590,7 +597,7 @@ revealEls.forEach(el => io.observe(el));
   // Attempt audible autoplay first; if blocked, fallback to muted autoplay.
   (async function tryAutoplay(){
     try{
-      audio.muted = false;
+      audio.muted = isMuted;
       await audio.play();
       shouldPlay = true;
       setPlaying(true);
@@ -605,16 +612,16 @@ revealEls.forEach(el => io.observe(el));
         mute.textContent = '🔇';
         mute.setAttribute('aria-pressed', 'true');
 
-        // On first user gesture, unmute and play audible
+        // On first user gesture, enable playback without overriding mute preference.
         const onFirstGesture = async ()=>{
           const activeAudio = currentTrack === 'final' ? finalAudio : audio;
-          isMuted = false;
           shouldPlay = true;
-          audio.muted = false;
-          finalAudio.muted = false;
+          activeAudio.muted = isMuted;
+          finalAudio.muted = isMuted;
+          audio.muted = isMuted;
           try{ await activeAudio.play(); }catch(e){}
-          mute.textContent = '🔈';
-          mute.setAttribute('aria-pressed', 'false');
+          mute.textContent = isMuted ? '🔇' : '🔈';
+          mute.setAttribute('aria-pressed', String(isMuted));
           setPlaying(true);
           window.removeEventListener('pointerdown', onFirstGesture);
           window.removeEventListener('click', onFirstGesture);
@@ -635,12 +642,10 @@ revealEls.forEach(el => io.observe(el));
     try{
       const activeAudio = currentTrack === 'final' ? finalAudio : audio;
       if(activeAudio.paused){
-        isMuted = false;
         shouldPlay = true;
-        audio.muted = false;
-        finalAudio.muted = false;
-        mute.textContent = '🔈';
-        mute.setAttribute('aria-pressed', 'false');
+        activeAudio.muted = isMuted;
+        finalAudio.muted = isMuted;
+        audio.muted = isMuted;
         await activeAudio.play();
         setPlaying(true);
       } else {
@@ -659,12 +664,22 @@ revealEls.forEach(el => io.observe(el));
     finalAudio.volume = volume;
   });
 
-  mute.addEventListener('click', ()=>{
+  mute.addEventListener('click', async ()=>{
     isMuted = !isMuted;
     audio.muted = isMuted;
     finalAudio.muted = isMuted;
     mute.textContent = isMuted ? '🔇' : '🔈';
     mute.setAttribute('aria-pressed', String(isMuted));
+    try{ localStorage.setItem('mem_music_muted', String(isMuted)); }catch(e){}
+    if(!isMuted){
+      shouldPlay = true;
+      const activeAudio = currentTrack === 'final' ? finalAudio : audio;
+      if(activeAudio.paused){
+        try{ await activeAudio.play(); setPlaying(true); }catch(e){}
+      }else{
+        setPlaying(true);
+      }
+    }
   });
 
   audio.addEventListener('error', ()=>{
