@@ -612,16 +612,17 @@ revealEls.forEach(el => io.observe(el));
         mute.textContent = '🔇';
         mute.setAttribute('aria-pressed', 'true');
 
-        // On first user gesture, enable playback without overriding mute preference.
+        // On the first interaction, start audible playback.
         const onFirstGesture = async ()=>{
           const activeAudio = currentTrack === 'final' ? finalAudio : audio;
           shouldPlay = true;
+          isMuted = false;
           activeAudio.muted = isMuted;
           finalAudio.muted = isMuted;
           audio.muted = isMuted;
           try{ await activeAudio.play(); }catch(e){}
-          mute.textContent = isMuted ? '🔇' : '🔈';
-          mute.setAttribute('aria-pressed', String(isMuted));
+          mute.textContent = '🔈';
+          mute.setAttribute('aria-pressed', 'false');
           setPlaying(true);
           window.removeEventListener('pointerdown', onFirstGesture);
           window.removeEventListener('click', onFirstGesture);
@@ -695,12 +696,17 @@ revealEls.forEach(el => io.observe(el));
 
   function enableAudioForUserAction(){
     const activeAudio = currentTrack === 'final' ? finalAudio : audio;
-    activeAudio.muted = isMuted;
-    finalAudio.muted = isMuted;
-    audio.muted = isMuted;
-    if(shouldPlay && activeAudio.paused){
+    shouldPlay = true;
+    isMuted = false;
+    activeAudio.muted = false;
+    finalAudio.muted = false;
+    audio.muted = false;
+    mute.textContent = '🔈';
+    mute.setAttribute('aria-pressed', 'false');
+
+    if(activeAudio.paused){
       activeAudio.play().then(() => setPlaying(true)).catch(() => {});
-    } else if(shouldPlay){
+    } else {
       setPlaying(true);
     }
   }
